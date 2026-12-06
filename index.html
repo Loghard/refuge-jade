@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jade</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b3127">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jade">
+<style>html,body{margin:0;height:100%;background:#efe7d8;font-family:system-ui,sans-serif;color:#3b3127}
+#ld{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#ld b{font-size:22px}#ld i{width:200px;height:8px;border-radius:4px;background:#e0d4c0;overflow:hidden}#ld i s{display:block;height:100%;width:0;background:#c9a46a;transition:width .3s}</style>
+</head><body><div id="ld"><div style="font-size:54px">🐶</div><b>Le refuge de Jade</b><i><s id="ldb"></s></i><small id="ldt">Chargement…</small></div>
+<script>
+if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+(async()=>{ const P=["jeu-0.part", "jeu-1.part", "jeu-2.part"], V='6789309'; let txt='';
+ try{ for(let i=0;i<P.length;i++){ const r=await fetch(P[i]+'?v='+V); if(!r.ok) throw 0; txt+=await r.text(); document.getElementById('ldb').style.width=((i+1)/P.length*100)+'%'; }
+   document.open(); document.write(txt); document.close(); }
+ catch(e){ document.getElementById('ldt').textContent='Impossible de charger le jeu. Vérifie ta connexion puis recharge la page.'; } })();
+</script></body></html>
