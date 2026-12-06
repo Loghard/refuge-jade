@@ -13,7 +13,7 @@
 </head><body><div id="ld"><div style="font-size:54px">🐶</div><b>Le refuge de Jade</b><i><s id="ldb"></s></i><small id="ldt">Chargement…</small></div>
 <script>
 if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-(async()=>{ const P=["jeu-0.part", "jeu-1.part", "jeu-2.part"], V='6789309'; let txt='';
+(async()=>{ const P=["jeu-0.part", "jeu-1.part", "jeu-2.part"], V='6789359'; let txt='';
  try{ for(let i=0;i<P.length;i++){ const r=await fetch(P[i]+'?v='+V); if(!r.ok) throw 0; txt+=await r.text(); document.getElementById('ldb').style.width=((i+1)/P.length*100)+'%'; }
    document.open(); document.write(txt); document.close(); }
  catch(e){ document.getElementById('ldt').textContent='Impossible de charger le jeu. Vérifie ta connexion puis recharge la page.'; } })();
